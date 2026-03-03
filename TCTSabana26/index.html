@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Sabana Race MTB 2026</title>
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- PDF.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <!-- PDF-Lib from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+
+<body>
+    <!-- Global Overlay for Diploma Processing -->
+    <div id="diploma-overlay" class="hidden">
+        <div class="overlay-content">
+            <div class="spinner-large"></div>
+            <p id="diploma-overlay-text">Generando diploma, por favor espera...</p>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="logo/WhatsApp Image 2026-02-16 at 11.08.29 AM (1).jpeg" alt="Sabana Race MTB Logo" class="logo">
+        </div>
+        <div class="header-text">
+            <h1>SABANA RACE MTB</h1>
+            <p>Resultados Oficiales 2026</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Loader -->
+        <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <p id="loader-text">Procesando y leyendo resultados y diplomas directamente...</p>
+        </div>
+
+        <!-- App Content (Hidden until loaded) -->
+        <div id="app-content" class="hidden">
+
+            <section class="filters-section">
+                <div class="filter-group">
+                    <label for="search-input"><i class="fas fa-search"></i> Buscar</label>
+                    <input type="text" id="search-input" placeholder="Nombre o Placa (Dorsal)...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="category-select"><i class="fas fa-layer-group"></i> Categoría</label>
+                    <select id="category-select">
+                        <option value="ALL">Todas las Categorías</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="city-input"><i class="fas fa-city"></i> Ciudad</label>
+                    <input type="text" id="city-input" placeholder="Filtrar por ciudad...">
+                </div>
+            </section>
+
+            <section class="summary">
+                <p>Mostrando <span id="count-display">0</span> participantes</p>
+                <div class="actions">
+                    <button id="btn-clear"><i class="fas fa-times"></i> Limpiar Filtros</button>
+                    <!-- Status check for Diplomas loading -->
+                    <span id="diplomas-status" class="diplomas-loading"><i class="fas fa-circle-notch fa-spin"></i> Cargando diplomas...</span>
+                </div>
+            </section>
+
+            <div class="table-responsive">
+                <table class="results-table" id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Placa</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Ciudad</th>
+                            <th>Tiempo</th>
+                            <th>Dif.</th>
+                            <th>Vel/Km</th>
+                            <th>Diploma</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="no-results" class="hidden no-results">
+                <i class="fas fa-bicycle fa-3x"></i>
+                <p>No se encontraron resultados para los filtros aplicados.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>TCT Innovando el cronometraje electrónico de Colombia..</p>
+    </footer>
+
+    <!-- Load the Base64 PDF Data generated locally -->
+    <script src="pdfData.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
